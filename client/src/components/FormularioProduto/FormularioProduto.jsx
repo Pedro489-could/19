@@ -10,22 +10,35 @@ import Image from "react-bootstrap/Image";
 import { useForm } from "react-hook-form";
 
 // Importando o hook de produtos
-import { useListaCategorias, useListaMedidas, useInserirProduto } from "../../hooks/useProdutos";
+import { useListaCategorias, useListaMedidas, useInserirProduto ,useBuscarProdutoPorId,useAtualizarProduto} from "../../hooks/useProdutos";
+//Navigate -transitar entre páginas , params - pegar o id fornecido na url
+import {useNavigate, usenavigate, useParams} from "react-router-dom"
+
+import { useState, useEffect } from "react";
 
 const FormularioProduto = (props) => {
-
   // IMPORTAÇÃO DAS FUNÇÕES VINDAS DO HOOK USEPRODUTOS
   // Usando a função de inserir produto vinda do hook
   const { inserirProduto } = useInserirProduto()
 
+  //usando a função de buscar o produto e atualizar
+  const {buscarProdutoPorId} = useBuscarProdutoPorId();
+  const {atualizarProduto} = useAtualizarProduto();
+
+  //Guarda o id do produto vindo da url
+  const {id} = useParams();
+
+  //navigete para trocar de paginas
+  const navigate = useNavigate()
   // register = cria um objeto com os valores retirados dos inputs
-  // handleSumbit = envia os dados formulário, caso dê erro ou sucesso
+  // handleSumbit = envia os dados formulário, caso dê erro ou sucesso  
   // formState { errors } = objeto que guarda uma lista de erros que aconteceram na tentativa do envio
   const {
     register,
     handleSubmit,
     formState: { errors },
-    watch
+    watch,
+    reset
   } = useForm();
 
   // Lista de categorias
@@ -51,7 +64,47 @@ const FormularioProduto = (props) => {
         alert("Produto cadastrado com sucesso")
       }
       else {
-        // Depois nóis vê
+        //Caso o formulário seja de edição , buscar o produto id
+        if(props.page==="editar"){
+          //Variavel que controla se o produto ja foi carregado
+          const [carregado,setCarregado] = useState()
+
+          //Effect pra buscar o produto assim que componente for montado
+          useEffect(() =>{
+            async function fetchProduto (){
+              try{
+                //Guarda as informações do produto na variavel
+                const produto = await buscarProdutoPorId(id)
+                console.log(produto)
+                
+                //Se houver produto , resta o formuláro com os dados do produto
+                if( produto && !carregado){
+                  nome:produto.nome
+                  descricao:produto.descricaoe
+                  categoria:produto.categoria
+                  imagemUrl:produto.imagemUrl
+                  precoVenda:produto.precoVenda
+                  precoCusto:produto.precoCusto
+                  marca:produto.marca
+                  tamanho:produto.tamanho
+                  medida:produto.medida
+                  tamanho:produto.tamanho
+                  medida:produto.medida
+                  sku:produto.sku
+                  quantidade:produto.quantidade
+                  fornecedor:produto.fornecedor
+                }
+              }
+              catch(erro){
+                console.log(("Erro ao buscas  o produto",erro));
+                alert ("produto não encontrado")
+                navigate("/home")
+                
+              }
+            }
+            fetchProduto()
+          },[])
+        }
       }
   }
   // Caso tenha algum erro no formulário, mostra as mensagens de erro nos campos

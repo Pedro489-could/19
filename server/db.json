@@ -2,19 +2,19 @@
   "usuarios": [
     {
       "id": "1",
-      "nome": "Gregory",
-      "email": "gregory@gmail.com",
+      "nome": "Cartman",
+      "email": "cartamn@gmail.com",
       "senha": "5",
       "tipo": "Sim",
-      "imagemUrl": "https://i.pinimg.com/236x/ba/d3/84/bad3847f224bb1bd021bd34898771b01.jpg"
+      "imagemUrl": "https://images.paramount.tech/uri/mgid:arc:imageassetref:shared.southpark.br:ae85e16a-741e-11ea-a59c-0a7527021758?quality=0.7&gen=ntrn"
     },
     {
       "id": "2",
-      "nome": "Cristiano",
-      "email": "cristiano@gmail.com",
+      "nome": "Kiko",
+      "email": "kiko@gmail.com",
       "senha": "7",
       "tipo": "Sim",
-      "imagemUrl": "https://i.pinimg.com/736x/a0/5a/1d/a05a1d8ce76262357f6ea2a9db72a371.jpg"
+      "imagemUrl": "https://kikoloureiro.com/wp-content/uploads/2024/03/MEGADETH-Kiko-Loureiro-scaled-1-1-1024x666.webp"
     },
     {
       "id": "4",
@@ -200,36 +200,6 @@
       "precoCusto": "70",
       "precoVenda": "76.5",
       "imagemUrl": "https://uploads.metroimg.com/wp-content/uploads/2023/01/03150942/WhatsApp-Image-2023-01-03-at-15.09.13.jpeg"
-    },
-    {
-      "id": "e12a",
-      "sku": "789100",
-      "nome": "Maria das Graças",
-      "descricao": "é um bolo, dentro de um pote",
-      "categoria": "Eletrônicos",
-      "marca": "Itambé",
-      "fornecedor": "Cafu",
-      "quantidade": "4",
-      "tamanho": "5",
-      "medida": "mL",
-      "precoCusto": "4",
-      "precoVenda": "6",
-      "imagemUrl": "https://m.media-amazon.com/images/I/51O4bS147tL._AC_UF894,1000_QL80_.jpg"
-    },
-    {
-      "id": "dda5",
-      "sku": "78920",
-      "nome": "Café",
-      "descricao": "sim",
-      "categoria": "Alimentos e Bebidas",
-      "marca": "Itambé",
-      "fornecedor": "65",
-      "quantidade": "5",
-      "tamanho": "5",
-      "medida": "mL",
-      "precoCusto": "3",
-      "precoVenda": "5",
-      "imagemUrl": "https://i.pinimg.com/236x/ba/d3/84/bad3847f224bb1bd021bd34898771b01.jpg"
     }
   ],
   "categorias": [
